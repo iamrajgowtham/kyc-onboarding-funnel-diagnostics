@@ -7,8 +7,6 @@ An end-to-end product analytics case study: measure where new users drop out of 
 > [!NOTE]
 > **Data disclosure:** real KYC data is confidential, so this project uses a **synthetic dataset** that I generated (500,000 signups, Jan-Jun 2026). Realistic behaviour and several friction points were built into the generator, and the analysis then works only from the resulting tables. The findings therefore demonstrate the *method*, not facts about any real company. Impact figures are modeled projections, not achieved results.
 
-![Onboarding funnel](outputs/charts/01_funnel_overall.png)
-
 ## Business question
 
 Only about one in four signups becomes an active user. Where do the rest leave, which users are most affected, and which fixes would recover the most activations?
@@ -50,9 +48,6 @@ These are associations found in the data, supported by cohort comparisons and (w
 | 4 | **Name-mismatch rejections** | 41.3% of all first-attempt rejections; only 25.6% eventually verify vs 38.5% for other reasons |
 | 5 | **Channel quality** | Signup-to-activation: referral **32.7%** vs paid social **21.1%**. Gap sits at KYC start and post-verification activation, not verification pass rate |
 
-![Submit rate by week](outputs/charts/03_submit_rate_weekly_android_bug.png)
-![Verification time](outputs/charts/04_verification_time.png)
-
 ## Recommendations and modeled opportunity
 
 | Action | Targets | Modeled impact (activations) |
@@ -65,11 +60,11 @@ These are associations found in the data, supported by cohort comparisons and (w
 
 **Combined for the first three: up to ~13K extra activations (+10% relative), taking activation from 26.2% to about 28.8% (+2.6 percentage points).** These are scenario estimates that assume the gap to a benchmark group can be closed; the levers overlap, so treat the total as an upper bound. Any speed-up to KYC must be tracked against fraud and false-approval guardrail metrics.
 
-Full write-up: [`docs/RCA_and_Recommendations.md`](docs/RCA_and_Recommendations.md)
+Full write-up: [`RCA_and_Recommendations.md`](RCA_and_Recommendations.md)
 
 ## Dashboard
 
-A Power BI dashboard (funnel overview, drop-off by segment, verification speed and rejections, trends and incidents) is built from `data/processed/funnel_users.parquet`. Data model, DAX measures and page layouts are documented in [`docs/PowerBI_build_guide.md`](docs/PowerBI_build_guide.md).
+A Power BI dashboard (funnel overview, drop-off by segment, verification speed and rejections, trends and incidents) is built from `data/processed/funnel_users.parquet`. Data model, DAX measures and page layouts are documented in [`PowerBI_build_guide.md`](PowerBI_build_guide.md).
 
 <!-- Add screenshots after building the dashboard, then remove this comment:
 ![Dashboard overview](docs/images/dashboard_overview.png)
